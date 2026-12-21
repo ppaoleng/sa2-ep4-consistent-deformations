@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structural Analysis II · EP4 Method of Consistent Deformations (1)</title>
+<meta name="description" content="บทเรียนโต้ตอบ Method of Consistent Deformations พร้อมตัวจำลองและแบบฝึกหัด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <a href="#indet">DI</a><a href="#examples">ตัวอย่าง DI</a><a href="#concept">หลักการ</a><a href="#multi">DI&gt;1</a>
+  <a href="#steps">5 ขั้นตอน</a><a href="#ex21">ตัวอย่าง 2.1</a><a href="#ex22">ตัวอย่าง 2.2</a><a href="#practice">แบบฝึกหัด</a>
+</nav>
+
+<header>
+  <p class="kicker">STRUCTURAL ANALYSIS II · EPISODE 4</p>
+  <h1>Method of Consistent Deformations (1)</h1>
+  <p>วิธีการเปลี่ยนรูปร่างสอดคล้อง: ถอดแรงส่วนเกินออก แล้วใส่กลับให้โครงสร้าง “รูปร่างตรงกับของจริง”</p>
+  <div id="heroFig" class="hero-fig"></div>
+  <a class="btn gold" href="#indet">เริ่มเรียน ↓</a>
+</header>
+
+<main>
+<section id="indet">
+  <h2><span>1</span>Indeterminate Structure</h2>
+  <p>An <b>indeterminate structure</b> is a structure whose support reactions and internal forces cannot be found using the <b>equilibrium equations</b> alone: the number of unknowns is greater than the number of equations.</p>
+  <p class="th">โครงสร้างแบบอินดีเทอร์มิเนท คือโครงสร้างที่สมการสมดุลอย่างเดียวหาคำตอบไม่พอ เพราะตัวไม่ทราบค่ามีมากกว่าจำนวนสมการ</p>
+  <div class="eqs"><div><i>U</i> &gt; <i>e</i><small>(Unknowns) &gt; (Equations)</small></div><div><i>DI</i> = <i>U</i> − <i>e</i><small>Degree of Indeterminacy</small></div></div>
+  <div class="lab">
+    <h3>ลองถอดฐานรองรับดูเอง</h3>
+    <p class="th">แตะจุด A B C D เพื่อเปลี่ยนชนิดฐาน (ไม่มี → roller → pin → fixed เฉพาะปลาย) และเปิดปิด internal hinge</p>
+    <div id="diLab" class="fig tap"></div>
+    <div class="row"><button id="hingeBtn" class="btn">ใส่ internal hinge</button><button id="diReset" class="btn ghost">เริ่มใหม่</button></div>
+    <div id="diOut" class="readout" aria-live="polite"></div>
+  </div>
+  <h3>สูตรหา DI</h3>
+  <div class="cards3">
+    <div class="card"><h4>ภายนอก (External)</h4><div class="eq">DI<sub>e</sub> = r − (3 + e<sub>c</sub>)</div></div>
+    <div class="card"><h4>โครงข้อหมุน (Truss)</h4><div class="eq">DI = (m + r) − 2j</div></div>
+    <div class="card"><h4>โครงข้อแข็ง (Frame)</h4><div class="eq">DI = (3m + r) − (3j + e<sub>c</sub>)</div></div>
+  </div>
+  <p class="th">r = จำนวนแรงปฏิกิริยาที่ฐานรองรับ, m = จำนวนชิ้นส่วน, j = จำนวนจุดต่อ, e<sub>c</sub> = จำนวนสมการเงื่อนไข (internal hinge = 1, internal roller = 2)<br>DI รวมทั้งความอินดีเทอร์มิเนทภายในและภายนอก</p>
+  <p class="note">ข้อควรจำ: DI ≥ 0 ยังไม่รับประกันว่าโครงสร้างเสถียร ต้องดูการจัดวางฐานรองรับด้วย (ลองให้เป็น roller ทุกจุดในตัวจำลองด้านบน)</p>
+</section>
+
+<section id="examples">
+  <h2><span>2</span>ตัวอย่างการหา DI</h2>
+  <p class="th">ลองนับเองก่อน แตะปุ่ม r / m / j / e<sub>c</sub> เพื่อให้รูปชี้ให้ดู แล้วค่อยกด “ดูวิธีคิด”</p>
+  <div class="tabs" id="diTabs"></div>
+  <div id="diGallery" class="gallery"></div>
+</section>
+
+<section id="concept">
+  <h2><span>3</span>Method of Consistent Deformations</h2>
+  <p>Used to analyse indeterminate structures (continuous beams, trusses, frames) through the <b>compatibility condition</b> of deformation. If DI = 1 there is <b>one extra unknown</b>, so we need <b>one extra equation</b>.</p>
+  <ul>
+    <li><b class="k">Redundant</b> คือแรงส่วนเกินที่เราเลือกถอดออก</li>
+    <li><b class="k">Primary structure</b> คือโครงสร้างที่เหลือ ซึ่งเป็น determinate และยังเสถียร</li>
+    <li><b class="k">Compatibility</b> คือเงื่อนไขว่ารูปร่างต้องตรงกับของจริง เช่น ที่ฐาน B ต้องได้ ∆<sub>B</sub> = 0</li>
+  </ul>
+  <p class="th">เมื่อได้รูป primary แล้ว หาการโก่งได้หลายวิธี เช่น direct integration, moment area, conjugate beam</p>
+  <div class="lab">
+    <h3>Superposition ทีละขั้น</h3>
+    <div class="tabs" id="cTabs"></div>
+    <div id="cFig" class="fig drag"></div>
+    <div id="cText" class="readout" aria-live="polite"></div>
+    <div id="cBy" class="ctl" hidden>
+      <label>แรง B<sub>y</sub> ที่ดันกลับ <output></output><input type="range" id="kBy" min="0" max="1.5" step="0.01" value="0"></label>
+      <button class="btn gold" id="cPlay">▶ ดันกลับอัตโนมัติ</button>
+    </div>
+    <p class="hint">ลากหัวลูกศร P₁ P₂ ซ้ายขวาได้ หรือใช้แถบเลื่อน</p>
+    <div class="ctl grid" id="cCtl"></div>
+  </div>
+  <div class="eqs stack">
+    <div>∆<sub>B</sub> = ∆<sub>B0</sub> + f<sub>BB</sub>·B<sub>y</sub> = 0 <small>(2.6)</small></div>
+    <div>B<sub>y</sub> = − ∆<sub>B0</sub> / f<sub>BB</sub> <small>(2.7)</small></div>
+    <div>A<sub>x</sub> = A<sub>x0</sub> + A<sub>xB</sub>·B<sub>y</sub> <small>(2.8)</small></div>
+    <div>A<sub>y</sub> = A<sub>y0</sub> + A<sub>yB</sub>·B<sub>y</sub> <small>(2.9)</small></div>
+    <div>C<sub>y</sub> = C<sub>y0</sub> + C<sub>yB</sub>·B<sub>y</sub> <small>(2.10)</small></div>
+  </div>
+  <p class="th">∆<sub>B0</sub> = การโก่งที่ B จากแรงภายนอกบน primary, f<sub>BB</sub> = การโก่งที่ B จากแรง 1 หน่วยที่ B ได้ B<sub>y</sub> แล้วหาแรงอื่นด้วยสมดุลหรือ superposition</p>
+</section>
+
+<section id="multi">
+  <h2><span>4</span>โครงสร้างที่ DI &gt; 1</h2>
+  <p>The number of redundants removed, and the number of compatibility equations, equals <b>DI</b>.</p>
+  <p class="th">คานนี้มี DI = 6 − 3 = 3 ถอดฐาน B C D ออกเป็น R₁ R₂ R₃ จึงต้องเขียน 3 สมการพร้อมกัน</p>
+  <div class="lab">
+    <div class="tabs" id="mTabs"></div>
+    <div id="mFig" class="fig"></div>
+    <div id="mText" class="readout" aria-live="polite"></div>
+    <div class="ctl grid" id="mCtl"></div>
+  </div>
+  <div class="eqs stack">
+    <div>∆₁ = ∆<sub>10</sub> + f<sub>11</sub>R₁ + f<sub>12</sub>R₂ + f<sub>13</sub>R₃ = 0 <small>(2.11)</small></div>
+    <div>∆₂ = ∆<sub>20</sub> + f<sub>21</sub>R₁ + f<sub>22</sub>R₂ + f<sub>23</sub>R₃ = 0 <small>(2.12)</small></div>
+    <div>∆₃ = ∆<sub>30</sub> + f<sub>31</sub>R₁ + f<sub>32</sub>R₂ + f<sub>33</sub>R₃ = 0 <small>(2.13)</small></div>
+  </div>
+  <p class="th">f<sub>ij</sub> = การโก่งที่จุด i จากแรง 1 หน่วยที่จุด j และ f<sub>ij</sub> = f<sub>ji</sub> (Maxwell)</p>
+</section>
+
+<section id="steps">
+  <h2><span>5</span>5 ขั้นตอนการแก้โจทย์</h2>
+  <p class="th">แตะแต่ละขั้นเพื่อดูคำอธิบาย</p>
+  <ol class="steps">
+    <li><button><b>Select the redundants</b></button><div>Choose as many redundants as the degree of indeterminacy.<p>เลือกแรงส่วนเกินให้จำนวนเท่ากับ DI</p></div></li>
+    <li><button><b>Form the primary structure</b></button><div>Remove the redundants so that the structure becomes a determinate (and stable) primary structure.<p>ถอดแรงส่วนเกินออก ให้เหลือโครงสร้าง determinate ที่ยังเสถียร</p></div></li>
+    <li><button><b>Deformation due to external loads</b></button><div>Calculate ∆ or θ of the primary structure due to the external loads, at the position and in the direction of each redundant.<p>หา ∆₀ หรือ θ₀ จากแรงภายนอก ที่ตำแหน่งและทิศของแรงส่วนเกิน</p></div></li>
+    <li><button><b>Deformation due to each redundant</b></button><div>Calculate ∆ or θ due to a unit value of each redundant applied to the primary structure.<p>ใส่แรง (หรือโมเมนต์) ส่วนเกินขนาด 1 หน่วยทีละตัว แล้วหา f</p></div></li>
+    <li><button><b>Compatibility equations</b></button><div>Write one compatibility equation for each redundant, solve, then find the remaining reactions.<p>เขียนสมการความสอดคล้อง แก้หาแรงส่วนเกิน แล้วใช้สมดุลหาแรงที่เหลือ</p></div></li>
+  </ol>
+</section>
+
+<section id="ex21">
+  <h2><span>6</span>ตัวอย่างที่ 2.1: เลือก B<sub>y</sub> เป็น redundant</h2>
+  <p class="th">จงหาแรงปฏิกิริยาของคานยึดแน่นที่ A มี roller ที่ B รับน้ำหนักแผ่ w = 0.5 T/m ยาว 6 m, EI คงที่ ด้วยวิธีการเปลี่ยนรูปร่างสอดคล้อง</p>
+  <div class="lab" id="p21"></div>
+</section>
+
+<section id="ex22">
+  <h2><span>7</span>ตัวอย่างที่ 2.2: เลือก M<sub>A</sub> เป็น redundant</h2>
+  <p class="th">คานเดิมจากตัวอย่าง 2.1 แต่ถอด “การกันหมุน” ที่ A แทน คำตอบต้องออกมาเท่ากัน</p>
+  <div class="lab" id="p22"></div>
+</section>
+
+<section id="practice">
+  <h2><span>8</span>แบบฝึกหัด 5 ข้อ</h2>
+  <p class="th">กรอกคำตอบแล้วกด “ตรวจ” ยอมรับความคลาดเคลื่อนราว 1% ติดขัดกด “คำใบ้” ก่อนเปิดเฉลยทีละขั้น ใช้ค่าบวกตามทิศที่โจทย์กำหนด</p>
+  <div class="score" id="score"></div>
+  <div id="quiz"></div>
+</section>
+</main>
+<footer>Structural Analysis II · Episode 4 · ฉบับทดลองสำหรับประกอบการเรียน · สมมติฐาน: linear elastic, EI คงที่, ไม่คิดการยืดหดตามแกน · รูปการโก่งขยายเกินจริงเพื่อให้มองเห็น</footer>
+
+<script src="math.js"></script>
+<script src="data.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
